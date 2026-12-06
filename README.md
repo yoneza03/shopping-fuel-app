@@ -1,61 +1,51 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 買物サポートと燃費計算
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+「自分が使いたいものを作る」を出発点に作った、買い物と車の燃費を記録・見える化するWebアプリです。研修課題として制作し、その後、機能を追加して完成させました。
 
-## About Laravel
+![ホーム画面](docs/images/home.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 作った理由
+- 商品の単位が違うと、どちらがお得か計算が面倒だった
+- 給油のたびに燃費を何となく確認するだけで、記録が残っていなかった
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 主な機能
+- **単価比較**:容量・単位が違う商品でも、自動で単価を計算して比較
+- **買い物記録**:店名・日付・商品・価格を登録、履歴の検索、CSV出力
+- **価格推移グラフ**:商品ごとの最安値・最高値・購入回数を表示
+- **燃費記録**:給油量と走行距離から燃費を自動計算。車種別の管理、グラフ、CSV出力
+- **天気表示**:OpenWeather APIで今日と週間の天気を表示し、洗車・外出のアドバイスを表示
+- **認証**:新規登録(確認画面つき)、ログイン、パスワード再設定
+- **管理者画面**:ユーザー一覧、権限(編集/閲覧)の設定
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| 価格推移 | 燃費履歴 |
+|---|---|
+| ![価格推移](docs/images/price-history.png) | ![燃費履歴](docs/images/fuel-history.png) |
 
-## Learning Laravel
+## 使用技術
+PHP 8.2 / Laravel 12 / MySQL 5.7 / Docker(nginx, php-fpm) / Bootstrap 5 / OpenWeather API / Tesseract OCR
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 設計
+画面仕様書と画面遷移図を作成してから実装しました(`docs`フォルダ)。
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 工夫した点・苦労した点
+- 視覚的に操作しやすいようアイコン表示など見易さを工夫しました
+- 単位が違う場合でも計算できるようにしました
+- 1年ぶりに環境を立ち上げ直したとき、マイグレーションの重複や、DBの接続先の違いを自力で調べて直しました
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 既知の課題・今後の改善
+- **レシートOCR**:撮影・画像の前処理・解析の精度が不十分で、現在は試作段階。縮小・白黒化を加え、OCRを1回の実行に整理する予定
+- 管理者画面などへ、ログイン必須・権限チェックを追加する
+- 天気の通信にタイムアウトとキャッシュを入れて、ホーム画面の表示を速くする
+- 「降水確率」の数値の出どころを見直す
 
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 動かし方
+```bash
+git clone git@github.com:yoneza03/shopping-fuel-app.git
+cd shopping-fuel-app
+cp .env.example .env          # OPENWEATHER_API_KEY に自分のキーを設定
+docker compose up -d --build
+docker compose exec php composer install
+docker compose exec php php artisan key:generate
+docker compose exec php php artisan migrate
+```
+ブラウザで http://localhost を開く(新規登録からユーザーを作成)。
