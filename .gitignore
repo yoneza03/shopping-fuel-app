@@ -1,0 +1,14 @@
+/vendor
+/node_modules
+.env
+.env.*
+!.env.example
+/.history
+/db
+/db-data
+/phpmyadmin
+/public/tmp
+/public/storage
+/storage/logs/*.log
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
